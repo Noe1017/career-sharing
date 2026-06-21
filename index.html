@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>从ACM到工业界 — 就业经验分享</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --surface: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.06);
+    --text: #e0e0e0;
+    --muted: #888;
+    --accent: #00d4aa;
+    --accent2: #6366f1;
+    --accent3: #f43f5e;
+    --gold: #f59e0b;
+    --glow: 0 0 30px rgba(0,212,170,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.8;
+  }
+
+  /* ── Canvas Background ── */
+  #bg-canvas {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    z-index: 0; pointer-events: none;
+  }
+
+  /* ── Navigation ── */
+  .nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(10,10,15,0.75);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin:0 auto; padding:0 2rem;
+    display:flex; align-items:center; justify-content:space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.1rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display:flex; gap:1.5rem; list-style:none; }
+  .nav-links a {
+    color: var(--muted); text-decoration:none; font-size:0.85rem;
+    transition: color 0.3s; font-weight: 500;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  /* ── Sections ── */
+  section {
+    position: relative; z-index:1;
+    max-width: 1000px; margin:0 auto; padding: 100px 2rem;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh; display:flex; align-items:center;
+    text-align: center; justify-content:center;
+  }
+  .hero-badge {
+    display:inline-block; padding:6px 18px; border-radius:99px;
+    border:1px solid rgba(0,212,170,0.3); font-size:0.8rem;
+    color: var(--accent); margin-bottom:1.5rem;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4rem); font-weight:900;
+    line-height:1.2; margin-bottom:1rem;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200% 200%; animation: gradientShift 4s ease infinite;
+  }
+  @keyframes gradientShift {
+    0%,100% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+  }
+  .hero-sub {
+    color: var(--muted); font-size:1.1rem; max-width:500px;
+    margin:0 auto 2rem; font-weight:300;
+  }
+  .hero-meta { display:flex; gap:2rem; justify-content:center; color:var(--muted); font-size:0.9rem; }
+
+  /* ── Cards ── */
+  .section-title {
+    font-size: 2rem; font-weight:700; margin-bottom:0.5rem;
+    letter-spacing: -0.5px;
+  }
+  .section-title span { color: var(--accent); }
+  .section-sub { color: var(--muted); margin-bottom:3rem; font-size:0.95rem; }
+
+  .card-grid {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:1.5rem;
+  }
+  .card {
+    background: var(--surface); border:1px solid var(--border);
+    border-radius:16px; padding:2rem; transition: all 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .card:hover {
+    border-color: rgba(0,212,170,0.2);
+    box-shadow: var(--glow); transform: translateY(-2px);
+  }
+  .card-icon { font-size:2rem; margin-bottom:1rem; }
+  .card h3 { font-size:1.1rem; margin-bottom:0.6rem; font-weight:600; }
+  .card p { color: var(--muted); font-size:0.9rem; line-height:1.7; }
+
+  .card-highlight {
+    border-color: rgba(0,212,170,0.15);
+    background: linear-gradient(135deg, rgba(0,212,170,0.05), transparent);
+  }
+
+  /* ── Timeline ── */
+  .timeline { position:relative; padding-left:2.5rem; }
+  .timeline::before {
+    content:''; position:absolute; left:0; top:0; bottom:0;
+    width:2px; background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    border-radius:1px;
+  }
+  .tl-item {
+    position:relative; margin-bottom:2.5rem; padding-left:1.5rem;
+  }
+  .tl-item::before {
+    content:''; position:absolute; left:-2.5rem; top:0.5rem;
+    width:12px; height:12px; border-radius:50%;
+    background: var(--accent); box-shadow: 0 0 15px var(--accent);
+    transform: translateX(5px);
+  }
+  .tl-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size:0.8rem; color: var(--accent); margin-bottom:0.3rem;
+  }
+  .tl-item h3 { font-size:1rem; font-weight:600; }
+  .tl-item p { color: var(--muted); font-size:0.88rem; margin-top:0.3rem; }
+
+  /* ── Stats ── */
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:1.5rem; }
+  .stat {
+    text-align:center; padding:1.5rem; background: var(--surface);
+    border-radius:16px; border:1px solid var(--border);
+  }
+  .stat-num {
+    font-size:2.4rem; font-weight:900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { color: var(--muted); font-size:0.85rem; margin-top:0.3rem; }
+
+  /* ── Pill Tags ── */
+  .tags { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem; }
+  .tag {
+    padding:4px 14px; border-radius:99px; font-size:0.78rem;
+    background: rgba(99,102,241,0.1); color: var(--accent2);
+    border:1px solid rgba(99,102,241,0.2);
+  }
+  .tag.green { background:rgba(0,212,170,0.1); color:var(--accent); border-color:rgba(0,212,170,0.2); }
+  .tag.rose { background:rgba(244,63,94,0.1); color:var(--accent3); border-color:rgba(244,63,94,0.2); }
+  .tag.amber { background:rgba(245,158,11,0.1); color:var(--gold); border-color:rgba(245,158,11,0.2); }
+
+  /* ── Code Block ── */
+  .code-block {
+    background: rgba(0,0,0,0.5); border:1px solid var(--border);
+    border-radius:12px; padding:1.5rem; margin:1.5rem 0;
+    font-family: 'JetBrains Mono', monospace; font-size:0.85rem;
+    overflow-x: auto; color: var(--accent);
+    position:relative;
+  }
+  .code-block::before {
+    content:'$'; position:absolute; left:1rem; top:1.5rem;
+    color: var(--accent3); font-weight:700;
+  }
+  .code-block .line { padding-left:1.5rem; color: var(--muted); }
+  .code-block .line.hl { color: var(--accent); }
+
+  /* ── Footer ── */
+  footer {
+    text-align:center; padding:3rem 2rem; color:var(--muted);
+    font-size:0.85rem; border-top:1px solid var(--border);
+    position:relative; z-index:1;
+  }
+
+  /* ── Scroll Reveal ── */
+  .reveal { opacity:0; transform: translateY(30px); transition: all 0.6s ease; }
+  .reveal.visible { opacity:1; transform: translateY(0); }
+
+  /* ── Profile ── */
+  .profile-card {
+    display:flex; align-items:center; gap:2rem;
+    background: var(--surface); border:1px solid var(--border);
+    border-radius:20px; padding:2rem; margin-top:3rem;
+  }
+  .profile-avatar {
+    width:100px; height:100px; border-radius:50%; object-fit:cover;
+    border:3px solid var(--accent); box-shadow: var(--glow);
+    flex-shrink:0;
+  }
+  .profile-info h3 { font-size:1.3rem; font-weight:700; margin-bottom:0.3rem; }
+  .profile-info .role { color:var(--accent); font-size:0.9rem; margin-bottom:0.5rem; }
+  .profile-info .bio { color:var(--muted); font-size:0.88rem; line-height:1.7; }
+  .profile-links { display:flex; gap:0.8rem; margin-top:0.8rem; flex-wrap:wrap; }
+  .profile-links a {
+    font-size:0.8rem; color:var(--accent2); text-decoration:none;
+    padding:2px 10px; border-radius:99px;
+    border:1px solid rgba(99,102,241,0.2);
+    transition: all 0.3s;
+  }
+  .profile-links a:hover { background:rgba(99,102,241,0.15); }
+
+  /* ── Award Images ── */
+  .award-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:0.8rem 1rem; text-align:center;
+    transition:all 0.3s; cursor:pointer; text-decoration:none;
+    display:block; min-width:130px;
+  }
+  .award-card:hover {
+    border-color:rgba(0,212,170,0.3); box-shadow:var(--glow);
+    transform:translateY(-3px);
+  }
+  .award-card img { height:48px; object-fit:contain; margin-bottom:0.5rem; }
+  .award-card .award-name { font-size:0.78rem; color:var(--muted); line-height:1.4; }
+  .award-card .award-medal {
+    font-size:0.72rem; display:inline-block; padding:2px 8px;
+    border-radius:99px; margin-top:0.3rem;
+  }
+  .medal-silver { background:rgba(192,192,192,0.15); color:#c0c0c0; border:1px solid rgba(192,192,192,0.3); }
+  .medal-gold { background:rgba(245,158,11,0.15); color:var(--gold); border:1px solid rgba(245,158,11,0.3); }
+  .medal-bronze { background:rgba(205,127,50,0.15); color:#cd7f32; border:1px solid rgba(205,127,50,0.3); }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    .nav-links { display:none; }
+    section { padding:60px 1.2rem; }
+    .hero h1 { font-size:2rem; }
+    .card-grid { grid-template-columns:1fr; }
+    .stats { grid-template-columns:1fr 1fr; }
+    .timeline { padding-left:1.5rem; }
+    .tl-item { padding-left:1rem; }
+    .tl-item::before { left:-1.5rem; transform:translateX(3px); }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">ACM → Industry</div>
+    <ul class="nav-links">
+      <li><a href="#hero">首页</a></li>
+      <li><a href="#about">关于</a></li>
+      <li><a href="#competition">竞赛</a></li>
+      <li><a href="#stack">技术栈</a></li>
+      <li><a href="#resume">简历</a></li>
+      <li><a href="#interview">面试</a></li>
+      <li><a href="#internship">实习</a></li>
+      <li><a href="#timeline">时间线</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ Hero ═══ -->
+<section class="hero reveal" id="hero">
+  <div>
+    <div class="hero-badge">ACM 集训队 · 经验分享</div>
+    <h1>从<span class="gradient">算法竞赛</span><br>到<span class="gradient">工业界</span></h1>
+    <p class="hero-sub">一个过来人的真实复盘，帮你少走三年弯路</p>
+    <div class="hero-meta">
+      <span>李吉祥</span>
+      <span>·</span>
+      <span>20届队员</span>
+      <span>·</span>
+      <span>现就职于阿里巴巴</span>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; margin-top:2.5rem;">
+      <a class="award-card" href="https://jixiangli.xyz/awards/2024-ICPC-China-National-Invitational-Contest-Jixiang-Li-MEDAL.pdf" target="_blank">
+        <img src="https://jixiangli.xyz/images/ICPC.png" alt="ICPC">
+        <div class="award-name">邀请赛银牌</div>
+      </a>
+      <a class="award-card" href="https://jixiangli.xyz/awards/CCCC-TPD-Ladder-Contest.pdf" target="_blank">
+        <img src="https://jixiangli.xyz/images/CCCC-TPD-Ladder-Contest.png" alt="CCCC">
+        <div class="award-name">天梯赛国一</div>
+      </a>
+      <a class="award-card" href="https://jixiangli.xyz/awards/2023-Asia-Xian-Regional-Contest-Jixiang-Li-MEDAL.pdf" target="_blank">
+        <img src="https://jixiangli.xyz/images/ICPC.png" alt="ICPC">
+        <div class="award-name">区域赛铜牌</div>
+      </a>
+      <a class="award-card" href="https://jixiangli.xyz/awards/Lanqiao-Cup.jpg" target="_blank">
+        <img src="https://jixiangli.xyz/images/Lanqiao-Cup.png" alt="Lanqiao">
+        <div class="award-name">蓝桥杯国二</div>
+      </a>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:center; gap:1rem; margin-top:1.5rem; color:var(--accent); font-size:0.9rem; flex-wrap:wrap;">
+      <span style="padding:4px 14px; border-radius:99px; background:rgba(0,212,170,0.1); border:1px solid rgba(0,212,170,0.2);">大三 旷视科技实习</span>
+      <span style="color:var(--muted);">→</span>
+      <span style="padding:4px 14px; border-radius:99px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.2); color:var(--gold);">美团 2年</span>
+      <span style="color:var(--muted);">→</span>
+      <span style="padding:4px 14px; border-radius:99px; background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.2); color:var(--accent3);">阿里巴巴 在职</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 个人简介 ═══ -->
+<section class="reveal" id="about">
+  <div class="profile-card">
+    <img class="profile-avatar" src="https://jixiangli.xyz/images/profile.jpg" alt="李吉祥" loading="lazy">
+    <div class="profile-info">
+      <h3>李吉祥</h3>
+      <div class="role">Data Engineer @ 阿里巴巴</div>
+      <div class="bio">
+        中北大学 计算机科学与技术 2020级，ACM集训队队员。曾获ICPC邀请赛银牌、天梯赛国一、蓝桥杯国二。大三在旷视科技实习（C++/自动驾驶），秋招拿到美团数据工程师Offer，现就职于阿里巴巴从事数据工程与基础设施开发。
+      </div>
+      <div class="profile-links">
+        <a href="https://jixiangli.xyz/CV_Jixiang_Li_CN.pdf" target="_blank">📄 中文简历</a>
+        <a href="https://github.com/Noe1017" target="_blank">🐙 GitHub</a>
+        <a href="https://jixiangli.xyz" target="_blank">🌐 个人主页</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 竞赛 vs 就业 ═══ -->
+<section class="reveal" id="competition">
+  <h2 class="section-title"><span>01</span> 竞赛 vs 就业</h2>
+  <p class="section-sub">ACM 经历在实际求职中到底有多大用？答案是——非常大，但有条件。</p>
+  <div class="card-grid">
+    <div class="card card-highlight">
+      <div class="card-icon">&#x1F3AF;</div>
+      <h3>算法面试 = 秒杀</h3>
+      <p>手撕 LeetCode Hard 就是在座诸位的基本功。笔试、技术面的算法环节，对你来说只是热身。</p>
+      <div class="tags"><span class="tag green">核心优势</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F9E0;</div>
+      <h3>问题拆解能力</h3>
+      <p>ACM 训练出的"读题→建模→分解→求解"思维，在系统设计和项目架构中直接复用。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x23F1;&#xFE0F;</div>
+      <h3>高压下的输出</h3>
+      <p>5小时封榜冲刺培养出的抗压能力，让你在技术面和实习考核中游刃有余。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x26A0;&#xFE0F;</div>
+      <h3>但要清醒</h3>
+      <p>竞赛思维 ≠ 工程思维。工业界重视的是可维护性、协作、业务理解，不是代码最短或跑得最快。</p>
+      <div class="tags"><span class="tag rose">需要转变</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 技术栈 ═══ -->
+<section class="reveal" id="stack">
+  <h2 class="section-title"><span>02</span> 技术栈怎么选</h2>
+  <p class="section-sub">方向比努力更重要。选对赛道，事半功倍。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x1F310;</div>
+      <h3>后端开发</h3>
+      <p>需求量大、稳定性高。推荐 Go / Java，辅以数据库、中间件、系统设计。</p>
+      <div class="tags">
+        <span class="tag">Go</span><span class="tag">Java</span><span class="tag green">稳</span>
+      </div>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-icon">&#x1F3A8;</div>
+      <h3>前端开发</h3>
+      <p>入门快、岗位多。React / Vue 生态 + TypeScript 是基本盘，全栈是趋势。</p>
+      <div class="tags">
+        <span class="tag">React</span><span class="tag">Vue</span><span class="tag">TS</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F916;</div>
+      <h3>AI / 算法</h3>
+      <p>风口但门槛高，硕士起步是常态。ACM 数学基础是加分项。</p>
+      <div class="tags">
+        <span class="tag rose">高门槛</span><span class="tag amber">卷</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4F1;</div>
+      <h3>客户端</h3>
+      <p>iOS/Android 需求在收缩但深入后不可替代，跨端 Flutter/RN 是折中选择。</p>
+      <div class="tags"><span class="tag">Flutter</span><span class="tag amber">收缩</span></div>
+    </div>
+  </div>
+
+  <div class="code-block" style="margin-top:2rem;">
+    <div class="line">语言只是工具，思维才是核心。</div>
+    <div class="line hl">但——第一份工作的技术栈，可能影响你未来 5 年的职业轨迹。</div>
+    <div class="line">所以不要随便选，做调研、跟趋势、看市场。</div>
+  </div>
+</section>
+
+<!-- ═══ 简历 ═══ -->
+<section class="reveal" id="resume">
+  <h2 class="section-title"><span>03</span> 简历怎么写</h2>
+  <p class="section-sub">校招简历 15 秒定生死。没有实习经历，靠项目照样能打。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x2705;</div>
+      <h3>项目经历 > 一切</h3>
+      <p>没有实习就用高质量项目顶。ACM 比赛经历可以包装成"高性能算法工程实践"。</p>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-icon">&#x1F4CA;</div>
+      <h3>数据说话</h3>
+      <p>"提升了系统性能" 不如 "QPS 从 200 提升到 2000"。用数字量化你的成果。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4DD;</div>
+      <h3>STAR 法则</h3>
+      <p>Situation → Task → Action → Result。每个项目都按这个结构写。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x274C;</div>
+      <h3>常见雷区</h3>
+      <p>写精通 C++（面试官会往死里问）、罗列一堆只用了 demo 的技术、排版花里胡哨。</p>
+    </div>
+  </div>
+
+  <div class="stats" style="margin-top:2rem;">
+    <div class="stat">
+      <div class="stat-num">15s</div>
+      <div class="stat-label">简历平均存活时间</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">85%</div>
+      <div class="stat-label">被刷掉的简历</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2-3</div>
+      <div class="stat-label">份高质量项目够用</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1页</div>
+      <div class="stat-label">最理想的简历长度</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 面试 ═══ -->
+<section class="reveal" id="interview">
+  <h2 class="section-title"><span>04</span> 面试怎么打</h2>
+  <p class="section-sub">大厂面试是一场持久战，每个环节都有套路。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x1F4AC;</div>
+      <h3>一面：算法</h3>
+      <p>ACM 选手的主场。LeetCode Medium 为主，部分 Hard。注意代码风格和沟通表达，别闷头写。</p>
+      <div class="tags"><span class="tag green">主场优势</span></div>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-icon">&#x1F4DA;</div>
+      <h3>二面：八股 + 基础</h3>
+      <p>OS、网络、数据库、语言底层。这是 ACM 选手的薄弱环节，需要系统补课。</p>
+      <div class="tags"><span class="tag rose">重点补课</span></div>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F3D7;&#xFE0F;</div>
+      <h3>三面：项目深挖</h3>
+      <p>面试官会揪着你的项目问：为什么这么设计？遇到什么问题？怎么解决的？</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F9E9;</div>
+      <h3>四面：综合素质</h3>
+      <p>考察软技能、职业规划、团队协作。大老板面，看的是眼缘和潜力。</p>
+    </div>
+  </div>
+
+  <div class="code-block" style="margin-top:2rem;">
+    <div class="line hl">备战节奏建议：</div>
+    <div class="line">  大三上：确定方向，系统补基础（OS/网络/数据库）</div>
+    <div class="line">  大三寒假：刷 LeetCode（每天 2 题，ACM 选手减半）</div>
+    <div class="line">  大三下 3 月：投递暑期实习，海投！</div>
+    <div class="line hl">  → 暑期实习比秋招容易，转正率 60%+</div>
+  </div>
+</section>
+
+<!-- ═══ 实习 ═══ -->
+<section class="reveal" id="internship">
+  <h2 class="section-title"><span>05</span> 实习怎么混</h2>
+  <p class="section-sub">实习不是去打杂，是你职业生涯的关键跳板。</p>
+
+  <div class="card-grid">
+    <div class="card card-highlight">
+      <div class="card-icon">&#x1F3AF;</div>
+      <h3>转正是第一目标</h3>
+      <p>暑期实习转正率远高于秋招通过率。把转正当成最高优先级，而不是"体验生活"。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F465;</div>
+      <h3>主动找活干</h3>
+      <p>等 mentor 分配任务是最差策略。主动问、主动看代码库、主动提优化方案。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4C8;</div>
+      <h3>量化产出</h3>
+      <p>每做一个需求都记录：解决了什么问题、产生了什么影响。转正答辩就靠这些。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F91D;</div>
+      <h3>经营人脉</h3>
+      <p>和 mentor、leader、HR 保持良好关系。内部推荐的力量超乎你的想象。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 时间线 ═══ -->
+<section class="reveal" id="timeline">
+  <h2 class="section-title"><span>06</span> 大学四年时间线</h2>
+  <p class="section-sub">每个阶段该做什么，一张图说清楚。</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">大一</div>
+      <h3>打好基础 + 全力冲 ACM</h3>
+      <p>C/C++ 基础、数据结构、算法入门。区域赛拿牌是第一要务。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">大二</div>
+      <h3>ACM 冲刺 + 开始写项目</h3>
+      <p>冲击更高名次的同时，开始用课余时间学一门工业语言，写一个小项目。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">大二暑假</div>
+      <h3>投递日常实习 / 实验室项目</h3>
+      <p>哪怕是小厂或远程，第一次实习经历会打开你的视野。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">大三上</div>
+      <h3>确定方向 + 补基础</h3>
+      <p>选定技术栈，系统学习 OS、网络、数据库。开始刷 LeetCode。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">大三下</div>
+      <h3>暑期实习投递 (3-4月)</h3>
+      <p><strong>关键窗口期。</strong>海投所有目标公司，面试复盘、面试复盘、面试复盘。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">大三暑假</div>
+      <h3>实习 + 争取转正</h3>
+      <p>全力表现，最大化产出。同时准备秋招保底。</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">大四</div>
+      <h3>秋招收割 / 躺平</h3>
+      <p>如果暑期转正成功，大四就是人生最幸福的时光。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 踩坑总结 ═══ -->
+<section class="reveal" id="pitfalls">
+  <h2 class="section-title"><span>07</span> 我踩过的坑</h2>
+  <p class="section-sub">这些教训，希望你不要再付一遍学费。</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">&#x274C;</div>
+      <h3>只顾刷题，不管工程</h3>
+      <p>算法满分但写不出一个完整项目。企业要的是能干活的人，不是竞赛机器。</p>
+    </div>
+    <div class="card card-highlight">
+      <div class="card-icon">&#x23F0;</div>
+      <h3>拖延找实习</h3>
+      <p>大三下才开始准备，已经晚了。大二暑假就该投，越早越好。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F30D;</div>
+      <h3>眼界太窄</h3>
+      <p>只知道 BAT。好公司远比你想象的多的多，有些小而美的 offer 含金量极高。</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">&#x1F4AC;</div>
+      <h3>不会表达</h3>
+      <p>技术再强，讲不出来等于零。面试的本质是"展示自己的过程"，不是考试。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>李吉祥 · 20届 ACM 集训队 · 2026 暑期集训经验分享</p>
+  <p style="margin-top:0.3rem;">愿你们少走弯路，前程似锦 &#x1F31F;</p>
+</footer>
+
+<script>
+/* ── Particle Background ── */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let animationId;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.vx = (Math.random() - 0.5) * 0.5;
+    this.vy = (Math.random() - 0.5) * 0.5;
+    this.size = Math.random() * 1.5 + 0.5;
+    this.alpha = Math.random() * 0.5 + 0.1;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < -10 || this.x > canvas.width + 10 ||
+        this.y < -10 || this.y > canvas.height + 10) {
+      this.reset();
+    }
+  }
+  draw() {
+    ctx.fillStyle = `rgba(0,212,170,${this.alpha})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function initParticles() {
+  const count = Math.floor((canvas.width * canvas.height) / 8000);
+  particles = Array.from({ length: Math.min(count, 200) }, () => new Particle());
+}
+initParticles();
+window.addEventListener('resize', () => { resize(); initParticles(); });
+
+function animate() {
+  animationId = requestAnimationFrame(animate);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // grid
+  ctx.strokeStyle = 'rgba(255,255,255,0.015)';
+  ctx.lineWidth = 0.5;
+  const gridSize = 60;
+  for (let x = 0; x < canvas.width; x += gridSize) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += gridSize) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+
+  particles.forEach(p => { p.update(); p.draw(); });
+}
+animate();
+
+/* ── Scroll Reveal ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── Nav Active ── */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 150) current = sec.getAttribute('id');
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
